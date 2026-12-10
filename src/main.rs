@@ -8,14 +8,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut socket = socket::Socket::connect()?;
 
     let Response::Windows(s) = socket.send(Request::Windows)?? else {
-        panic!("compositor did not respond with the correct response code");
+        panic!("compositor did not respond with the correct response code")
     };
 
     let mut prev_windows: HashMap<u64, (f64, f64)> =
         s.into_iter().map(|x| (x.id, x.layout.tile_size)).collect();
 
     let Response::Handled = socket.send(Request::EventStream)?? else {
-        panic!("compositor did not respond with the correct response code");
+        panic!("compositor did not respond with the correct response code")
     };
 
     let mut get_events = socket.read_events();
